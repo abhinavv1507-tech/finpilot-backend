@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from routers import salary, dashboard, goals
+from routers import salary, dashboard, goals, auth
 
 app = FastAPI(title="Finance AI Backend")
 
@@ -14,6 +14,7 @@ app.add_middleware(
 )
 
 # Include Routers
+app.include_router(auth.router)
 app.include_router(salary.router)
 app.include_router(dashboard.router)
 app.include_router(goals.router)
